@@ -9,7 +9,7 @@ const Projects = () => {
        description: "A production-level petrol pump equipment e-commerce platform with complete backend API, user authentication, product management, and order processing. Features RESTful APIs, secure authentication, and scalable architecture.",
        image: "https://portfolionewone.s3.ap-south-1.amazonaws.com/Screenshot+2025-08-19+135421.png",
        technologies: ["Node.js", "Express", "MongoDB", "JWT", "REST API", "Vercel"],
-       liveUrl: "https://prtro.vercel.app/",
+       liveUrl: "https://prtro-1379.vercel.app/",
        githubUrl: "https://github.com/ashutosh3110",
        category: "Full Stack"
      },
