@@ -1,8 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiTwitter, FiDownload } from 'react-icons/fi';
 
 const Hero = () => {
+  const handleResumeOpen = () => {
+    // Replace this URL with your actual Google Drive resume link
+    window.open('https://drive.google.com/file/d/1u2IrSqsmEQ0KlsW9Jz7jXyGqkz8WtEHK/view?usp=drivesdk', '_blank');
+  };
+
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-black via-gray-900 to-gray-800">
       {/* Geometric Background Pattern */}
@@ -158,7 +163,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1, duration: 0.8 }}
-          className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16"
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
         >
           <motion.a
             href="#projects"
@@ -168,6 +173,15 @@ const Hero = () => {
           >
             View Portfolio
           </motion.a>
+          <motion.button
+            onClick={handleResumeOpen}
+            whileHover={{ scale: 1.05, y: -2 }}
+            whileTap={{ scale: 0.95 }}
+            className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-2xl transition-all duration-300 border border-blue-500/20 flex items-center gap-2"
+          >
+            <FiDownload size={20} />
+            Resume
+          </motion.button>
           <motion.a
             href="#contact"
             whileHover={{ scale: 1.05, y: -2 }}

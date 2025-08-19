@@ -1,13 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiCode, FiPenTool, FiZap, FiUsers } from 'react-icons/fi';
+import { FiCode, FiPenTool, FiZap, FiUsers, FiDownload } from 'react-icons/fi';
 
 const About = () => {
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1
   });
+
+  const handleResumeOpen = () => {
+    // Replace this URL with your actual Google Drive resume link
+    window.open('https://drive.google.com/file/d/1u2IrSqsmEQ0KlsW9Jz7jXyGqkz8WtEHK/view?usp=drivesdk', '_blank');
+  };
 
      const stats = [
      { number: "2+", label: "Years Experience", icon: FiCode },
@@ -46,68 +51,85 @@ const About = () => {
          </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Content */}
+          {/* Text Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-                         <h3 className="text-3xl font-bold text-gray-900 mb-6">
-               Backend Developer & System Architect
-             </h3>
-            <div className="space-y-4 text-lg text-gray-600 leading-relaxed">
+            <h3 className="text-3xl font-bold text-black mb-6">
+              Full-Stack Developer & System Architect
+            </h3>
+            <div className="space-y-4 text-gray-700 leading-relaxed">
               <p>
-                                 I'm Ashutosh Banke, a passionate full-stack developer with experience 
-                 building robust server-side applications and scalable systems. My journey 
-                 in software development started with a curiosity about how data flows through applications, 
-                 and it has evolved into a deep passion for creating efficient full-stack solutions.
+                I'm Ashutosh Banke, a passionate full-stack developer with expertise in building robust and scalable applications. 
+                My journey in software development has been driven by a deep curiosity for technology and a commitment to creating 
+                solutions that make a real impact.
               </p>
               <p>
-                                 I specialize in backend technologies, focusing on Node.js, Express, MongoDB, and database design. 
-                 My approach combines technical expertise with systematic problem-solving, 
-                 ensuring that every project not only meets performance requirements but also delivers 
-                 reliable and scalable solutions.
+                With over 2 years of experience, I've worked on diverse projects ranging from e-commerce platforms to modern web applications. 
+                I specialize in Node.js, React, MongoDB, and cloud technologies, always staying updated with the latest industry trends.
               </p>
               <p>
-                                 When I'm not coding, you'll find me exploring new backend technologies, contributing to 
-                 open-source projects, or sharing knowledge with the developer community. I believe 
-                 in continuous learning and staying ahead of industry trends to deliver the best 
-                 possible solutions for my clients.
+                My approach combines technical excellence with creative problem-solving, ensuring that every project I work on is not just 
+                functional but also delivers an exceptional user experience. I believe in writing clean, maintainable code and building 
+                systems that scale with your business needs.
               </p>
             </div>
 
-            {/* Skills Preview */}
+            {/* Skills List */}
             <div className="mt-8">
-              <h4 className="text-xl font-semibold text-gray-900 mb-4">What I Do Best</h4>
-              <div className="grid grid-cols-2 gap-4">
-                                 {[
-                   "Backend Development",
-                   "API Development",
-                   "Database Design",
-                   "Server Architecture",
-                   "System Integration",
-                   "Performance Optimization",
-                   "Security Implementation",
-                   "Project Management"
-                 ].map((skill, index) => (
-                  <motion.div
-                    key={skill}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    className="flex items-center space-x-2"
-                  >
-                    <div className="w-2 h-2 bg-gradient-to-r from-black to-gray-600 rounded-full" />
-                    <span className="text-gray-700">{skill}</span>
-                  </motion.div>
-                ))}
+              <h4 className="text-xl font-semibold text-black mb-4">Key Skills:</h4>
+              <div className="grid grid-cols-2 gap-2 text-sm">
+                <div className="flex items-center space-x-2">
+                  <div className="w-2 h-2 bg-black rounded-full"></div>
+                  <span>Backend Development (Node.js, Express)</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-2 h-2 bg-black rounded-full"></div>
+                  <span>Frontend Development (React, Next.js)</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-2 h-2 bg-black rounded-full"></div>
+                  <span>Database Design (MongoDB, MySQL)</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-2 h-2 bg-black rounded-full"></div>
+                  <span>API Development & Integration</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-2 h-2 bg-black rounded-full"></div>
+                  <span>Cloud Services (AWS, Vercel)</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-2 h-2 bg-black rounded-full"></div>
+                  <span>UI/UX Design & Implementation</span>
+                </div>
               </div>
             </div>
+
+            {/* Resume Button */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              viewport={{ once: true }}
+              className="mt-8"
+            >
+              <motion.button
+                onClick={handleResumeOpen}
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-gradient-to-r from-black to-gray-700 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-2xl transition-all duration-300 flex items-center gap-3"
+              >
+                <FiDownload size={20} />
+                Resume
+              </motion.button>
+            </motion.div>
           </motion.div>
 
-          {/* Image/Visual */}
+          {/* Image */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -116,61 +138,58 @@ const About = () => {
             className="relative"
           >
             <div className="relative">
-              {/* Main Image */}
-              <div className="relative z-10">
-                                 <div className="w-full h-96 bg-gradient-to-br from-black via-gray-700 to-gray-500 rounded-2xl shadow-2xl overflow-hidden">
-                  <div className="w-full h-full bg-cover bg-center bg-no-repeat opacity-80"
-                       style={{
-                         backgroundImage: `url('https://portfolionewone.s3.ap-south-1.amazonaws.com/WhatsApp+Image+2025-08-03+at+17.29.48_4a5fa3ff.jpg')`
-                       }}>
-                  </div>
+              <div className="w-full h-96 bg-gradient-to-br from-black via-gray-700 to-gray-500 rounded-2xl shadow-2xl overflow-hidden">
+                <div className="w-full h-full bg-cover bg-center bg-no-repeat opacity-80"
+                     style={{
+                       backgroundImage: `url('https://portfolionewone.s3.ap-south-1.amazonaws.com/WhatsApp+Image+2025-08-03+at+17.29.48_4a5fa3ff.jpg')`
+                     }}>
                 </div>
               </div>
-
-              {/* Floating Elements */}
-              <motion.div
-                animate={{ 
-                  y: [0, -20, 0],
-                  rotate: [0, 5, 0]
-                }}
-                transition={{ 
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-                className="absolute -top-4 -right-4 w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center"
-              >
-                                 <FiCode className="text-3xl text-black" />
-              </motion.div>
-
-              <motion.div
-                animate={{ 
-                  y: [0, 20, 0],
-                  rotate: [0, -5, 0]
-                }}
-                transition={{ 
-                  duration: 8,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-                className="absolute -bottom-4 -left-4 w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center"
-              >
-                                 <FiPenTool className="text-2xl text-gray-600" />
-              </motion.div>
-
-              <motion.div
-                animate={{ 
-                  scale: [1, 1.1, 1],
-                  rotate: [0, 360]
-                }}
-                transition={{ 
-                  duration: 10,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-                                 className="absolute top-1/2 -right-8 w-12 h-12 bg-gradient-to-r from-gray-400 to-white rounded-full shadow-lg"
-              />
             </div>
+
+            {/* Floating Elements */}
+            <motion.div
+              animate={{ 
+                y: [0, -20, 0],
+                rotate: [0, 5, 0]
+              }}
+              transition={{ 
+                duration: 6,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute -top-4 -right-4 w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center"
+            >
+                               <FiCode className="text-3xl text-black" />
+            </motion.div>
+
+            <motion.div
+              animate={{ 
+                y: [0, 20, 0],
+                rotate: [0, -5, 0]
+              }}
+              transition={{ 
+                duration: 8,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute -bottom-4 -left-4 w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center"
+            >
+                               <FiPenTool className="text-2xl text-gray-600" />
+            </motion.div>
+
+            <motion.div
+              animate={{ 
+                scale: [1, 1.1, 1],
+                rotate: [0, 360]
+              }}
+              transition={{ 
+                duration: 10,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+                               className="absolute top-1/2 -right-8 w-12 h-12 bg-gradient-to-r from-gray-400 to-white rounded-full shadow-lg"
+            />
           </motion.div>
         </div>
 
